@@ -47,7 +47,7 @@ const companyLogos: Record<string, string> = {
   'Hombar Sourcing': '/logos/LOGO.jpeg',
 };
 const experienceIcons: Record<SalesExperience['icon'], LucideIcon> = { sales: TrendingUp, logistics: Route, commercial: Briefcase, initiative: Lightbulb };
-const metricIcons: Record<SalesMetric['icon'], LucideIcon> = { performance: TrendingUp, project: Briefcase, savings: CircleDollarSign, cost: LineChart, delivery: BadgeCheck, negotiation: Handshake };
+const metricIcons: Record<SalesMetric['icon'], LucideIcon> = { performance: TrendingUp, leadership: Users, project: Briefcase, savings: CircleDollarSign, cost: LineChart, delivery: BadgeCheck, negotiation: Handshake };
 const capabilityIcons: Record<SalesCapability['icon'], LucideIcon> = { lead: Target, customer: MessageCircle, commercial: Handshake, market: Search, solution: Users, ownership: BadgeCheck };
 
 const profile = copy(
@@ -124,7 +124,12 @@ function SalesContent() {
         <section id="achievements" className="bg-white py-20 sm:py-24">
           <div className="mx-auto max-w-6xl px-6">
             <Reveal><SectionEyebrow label={t(copy('Achievements', 'Pencapaian'))} /><h2 className="text-3xl font-bold text-navy-950 sm:text-4xl">{t(copy('Verified results with original context', 'Hasil terverifikasi dengan konteks asli'))}</h2><p className="mt-4 max-w-3xl text-base leading-relaxed text-navy-700">{t(copy('Each figure names its company and the nature of the achievement. Procurement cost savings are clearly labeled and are not presented as sales performance or revenue.', 'Setiap angka menyebutkan perusahaan dan jenis pencapaiannya. Penghematan biaya procurement diberi label jelas dan tidak disajikan sebagai performa atau revenue sales.'))}</p></Reveal>
-            <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{salesMetrics.map((metric, index) => <MetricCard key={metric.value} metric={metric} language={language} delay={index * 60} />)}</div>
+            <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <Reveal className="sm:col-span-2 lg:col-span-2">
+                <MetricCard metric={salesMetrics[0]} language={language} featured />
+              </Reveal>
+              {salesMetrics.slice(1).map((metric, index) => <MetricCard key={metric.value} metric={metric} language={language} delay={(index + 1) * 60} />)}
+            </div>
           </div>
         </section>
 
@@ -166,15 +171,15 @@ function ExperienceCard({ experience, language, delay }: { experience: SalesExpe
   );
 }
 
-function MetricCard({ metric, language, delay }: { metric: SalesMetric; language: 'en' | 'id'; delay: number }) {
+function MetricCard({ metric, language, delay = 0, featured = false }: { metric: SalesMetric; language: 'en' | 'id'; delay?: number; featured?: boolean }) {
   const Icon = metricIcons[metric.icon];
   return (
-    <Reveal delay={delay}>
-      <div className="group h-full rounded-xl border border-navy-100 bg-white p-6 transition-all hover:-translate-y-1 hover:border-accent-300 hover:shadow-lg">
-        <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent-50 text-accent-600 group-hover:bg-accent-600 group-hover:text-white"><Icon className="h-5 w-5" /></span>
-        <p className="mt-5 text-3xl font-bold tracking-tight text-navy-950">{metric.value}</p>
-        <p className="mt-2 text-sm font-bold leading-relaxed text-navy-700">{text(metric.label, language)}</p>
-        <p className="mt-3 text-xs leading-relaxed text-navy-500">{text(metric.context, language)}</p>
+    <Reveal delay={delay} className="h-full">
+      <div className={`group flex h-full flex-col rounded-xl p-6 transition-all hover:-translate-y-1 ${featured ? 'border border-navy-800 bg-navy-950 hover:border-accent-400 hover:shadow-lg' : 'border border-navy-100 bg-white hover:border-accent-300 hover:shadow-lg'}`}>
+        <span className={`flex h-10 w-10 items-center justify-center rounded-lg ${featured ? 'bg-accent-600 text-white' : 'bg-accent-50 text-accent-600 group-hover:bg-accent-600 group-hover:text-white'}`}><Icon className="h-5 w-5" /></span>
+        <p className={`mt-5 text-3xl font-bold tracking-tight ${featured ? 'text-white' : 'text-navy-950'}`}>{metric.value}</p>
+        <p className={`mt-2 text-sm font-bold leading-relaxed ${featured ? 'text-navy-100' : 'text-navy-700'}`}>{text(metric.label, language)}</p>
+        <p className={`mt-3 text-xs leading-relaxed ${featured ? 'text-navy-300' : 'text-navy-500'}`}>{text(metric.context, language)}</p>
       </div>
     </Reveal>
   );

@@ -173,9 +173,7 @@ export interface CaseStudy {
   company: string;
   logo?: string;
   role?: string;
-  rolePlaceholder?: string;
   period?: string;
-  periodPlaceholder?: string;
   tools: string[];
   keyResult: string;
   overview: string;
@@ -194,20 +192,17 @@ export const projects: CaseStudy[] = [
     company: 'Collins Aerospace (Safran)',
     logo: '/logos/SAF.PA_BIG.png',
     role: 'Project Buyer',
-    periodPlaceholder: '[Period to be confirmed]',
-    tools: ['SAP ERP', 'Microsoft Excel', 'VBA Macro', 'Microsoft Outlook'],
+    tools: ['SAP ERP', 'Microsoft Excel', 'Microsoft Outlook'],
     keyResult: '98% on-time delivery with 0% aging PO',
     overview:
-      'A more structured supplier follow-up and PO monitoring process built on SAP ERP, Microsoft Excel, VBA Macro and Outlook.',
+      'A more structured supplier follow-up and PO monitoring process built on SAP ERP and Excel-based weekly reporting.',
     challenge:
       'The project team needed better visibility of POs not yet delivered, overdue, or due during the current week.',
     approach: [
-      'Extracted PO data from SAP ERP',
-      'Processed PO data using Excel and VBA Macro',
-      'Identified outstanding, overdue and due-this-week POs',
-      'Generated weekly Excel monitoring reports',
-      'Prepared supplier email lists',
-      'Used VBA Macro to generate and send supplier follow-up emails',
+      'Extracted purchase order data from SAP ERP',
+      'Categorized purchase orders as outstanding, overdue, or due this week',
+      'Generated weekly monitoring reports',
+      'Sent structured follow-up emails to suppliers',
     ],
     results: [
       '98% on-time delivery',
@@ -217,11 +212,9 @@ export const projects: CaseStudy[] = [
     ],
     workflow: [
       'SAP ERP',
-      'Excel + VBA Macro',
-      'PO Data Processing',
-      'Weekly Report',
-      'Supplier Email',
-      'Delivery Follow-up',
+      'Weekly PO Monitoring',
+      'Supplier Follow-up',
+      'Delivery Improvement',
     ],
     visual: 'po-dashboard',
   },
@@ -231,8 +224,6 @@ export const projects: CaseStudy[] = [
     title: 'Automated Weekly Budget Monitoring Dashboard',
     company: 'Collins Aerospace (Safran)',
     logo: '/logos/SAF.PA_BIG.png',
-    rolePlaceholder: '[Role to be confirmed]',
-    periodPlaceholder: '[Period to be confirmed]',
     tools: ['SAP ERP', 'Microsoft Excel'],
     keyResult: 'One consolidated weekly view of Indirect Material & CAPEX spending',
     overview:

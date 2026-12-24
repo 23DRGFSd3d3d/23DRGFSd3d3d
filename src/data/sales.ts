@@ -33,7 +33,7 @@ export interface SalesMetric {
   value: string;
   label: LocalizedText;
   context: LocalizedText;
-  icon: 'performance' | 'project' | 'savings' | 'cost' | 'delivery' | 'negotiation';
+  icon: 'performance' | 'leadership' | 'project' | 'savings' | 'cost' | 'delivery' | 'negotiation';
 }
 
 export interface SalesCapability {
@@ -199,13 +199,12 @@ export const hombarCompetencies: LocalizedText[] = [
 ];
 
 export const salesMetrics: SalesMetric[] = [
-  { value: 'Top 3', label: copy('Monthly Sales Performance', 'Performa Sales Bulanan'), context: copy('Direct sales achievement — Kunkwan Indonesia', 'Pencapaian sales langsung — Kunkwan Indonesia'), icon: 'performance' },
-  { value: 'USD 25,000+', label: copy('Monthly Logistics Savings', 'Penghematan Logistik Bulanan'), context: copy('3PL implementation — Collins Aerospace; procurement result, not sales revenue', 'Implementasi 3PL — Collins Aerospace; hasil procurement, bukan revenue sales'), icon: 'savings' },
-  { value: '23%+', label: copy('Savings Per Negotiation', 'Penghematan Per Negosiasi'), context: copy('Procurement result, not sales revenue — Collins Aerospace Project Buyer', 'Hasil procurement, bukan revenue sales — Collins Aerospace Project Buyer'), icon: 'negotiation' },
-  { value: '98%', label: copy('On-Time Delivery, with 0% Aging PO', 'Pengiriman Tepat Waktu, dengan 0% Aging PO'), context: copy('Supplier follow-up system — Collins Aerospace Project Buyer', 'Sistem tindak lanjut supplier — Collins Aerospace Project Buyer'), icon: 'delivery' },
-  { value: 'USD 3,641,942', label: copy('Project Value Completed Within Allocated Budgets', 'Nilai Proyek Selesai Sesuai Anggaran'), context: copy('Spend monitoring across supported projects — Collins Aerospace Project Buyer', 'Monitoring spend proyek yang didukung — Collins Aerospace Project Buyer'), icon: 'project' },
-  { value: '12%', label: copy('Average Cost Reduction Across 144 Consumable Items', 'Rata-rata Penurunan Biaya untuk 144 Item Consumable'), context: copy('Blanket PO consolidation — Rexline Engineering Indonesia', 'Konsolidasi Blanket PO — Rexline Engineering Indonesia'), icon: 'cost' },
-  { value: 'IDR 500M+', label: copy('Cost Savings Within Three Months', 'Penghematan Biaya dalam Tiga Bulan'), context: copy('Sourcing strategy results — Rexline Engineering Indonesia; procurement cost savings, not sales revenue', 'Hasil strategi sourcing — Rexline Engineering Indonesia; penghematan procurement, bukan revenue sales'), icon: 'savings' },
+  { value: 'Top 3', label: copy('Monthly Sales Performance', 'Performa Sales Bulanan'), context: copy('Kunkwan Indonesia — direct sales achievement based on monthly sales performance ranking.', 'Kunkwan Indonesia — pencapaian sales langsung berdasarkan peringkat performa sales bulanan.'), icon: 'performance' },
+  { value: '100+', label: copy('Committee Members Led', 'Anggota Komite yang Dipimpin'), context: copy('HIMTI USU — led six divisions with approximately 100 committee members.', 'HIMTI USU — memimpin enam divisi dengan sekitar 100 anggota komite.'), icon: 'leadership' },
+  { value: 'USD 25,000+', label: copy('Monthly Cost Savings', 'Penghematan Biaya Bulanan'), context: copy('Collins Aerospace — achieved through 3PL system optimization. Procurement cost savings, not sales revenue.', 'Collins Aerospace — dicapai melalui optimasi sistem 3PL. Penghematan biaya procurement, bukan revenue sales.'), icon: 'savings' },
+  { value: '23%+', label: copy('Negotiation Savings', 'Penghematan Negosiasi'), context: copy('Collins Aerospace — savings achieved per negotiation. Procurement result, not sales revenue.', 'Collins Aerospace — penghematan yang dicapai per negosiasi. Hasil procurement, bukan revenue sales.'), icon: 'negotiation' },
+  { value: 'IDR 500M+', label: copy('Procurement Cost Savings', 'Penghematan Biaya Procurement'), context: copy('Rexline Engineering Indonesia — achieved within three months. Procurement cost savings, not sales revenue.', 'Rexline Engineering Indonesia — dicapai dalam tiga bulan. Penghematan biaya procurement, bukan revenue sales.'), icon: 'savings' },
+  { value: 'USD 3.64M', label: copy('Project Value', 'Nilai Proyek'), context: copy('Collins Aerospace — projects worth USD 3,641,942 completed with 100% on-budget performance.', 'Collins Aerospace — proyek senilai USD 3.641.942 selesai dengan performa 100% sesuai anggaran.'), icon: 'project' },
 ];
 
 export const salesCapabilities: SalesCapability[] = [

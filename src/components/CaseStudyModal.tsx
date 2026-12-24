@@ -43,15 +43,14 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
             <CompanyLogo src={project.logo} name={project.company} size="md" />
             <span className="font-bold text-navy-900">{project.company}</span>
             <span className="text-navy-300">|</span>
-            <span className="text-navy-700">{t(project.role ?? project.rolePlaceholder ?? '')}</span>
-            {(project.period || project.periodPlaceholder) && (
+            <span className="text-navy-700">{t(project.role ?? '')}</span>
+            {project.period && (
               <>
                 <span className="text-navy-300">|</span>
-                <span className="text-navy-700">{t(project.period ?? project.periodPlaceholder ?? '')}</span>
+                <span className="text-navy-700">{t(project.period)}</span>
               </>
             )}
           </div>
-          {(project.rolePlaceholder || project.periodPlaceholder) && <p className="mt-2 text-[11px] italic text-accent-600">{t('Bracketed placeholders kept for review before publishing.')}</p>}
 
           <div className="mt-5 rounded-lg border border-navy-100 bg-navy-50 px-4 py-3">
             <p className="text-[10px] font-bold uppercase tracking-widest2 text-navy-500">{t('Key Result')}</p>
