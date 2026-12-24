@@ -13,6 +13,7 @@ export type ExperienceGroup = 'sales' | 'commercial' | 'initiative';
 export interface SalesRole {
   title: LocalizedText;
   bullets: LocalizedText[];
+  highlights: LocalizedText[];
 }
 
 export interface SalesExperience {
@@ -22,6 +23,7 @@ export interface SalesExperience {
   group: ExperienceGroup;
   summary: LocalizedText;
   bullets: LocalizedText[];
+  highlights: LocalizedText[];
   roles?: SalesRole[];
   icon: 'sales' | 'logistics' | 'commercial' | 'initiative';
 }
@@ -63,6 +65,11 @@ export const professionalExperiences: SalesExperience[] = [
       copy('Managed prospect information and engagement activity in the CRM system.', 'Mengelola informasi prospek dan aktivitas engagement di sistem CRM.'),
       copy('Identified customer segments by studying course offerings and mapping relevant online communities and WhatsApp groups.', 'Mengidentifikasi segmen pelanggan dengan mempelajari penawaran kursus serta memetakan komunitas online dan grup WhatsApp yang relevan.'),
     ],
+    highlights: [
+      copy('Top 3 monthly sales performer', 'Top 3 performer sales bulanan'),
+      copy('WhatsApp lead generation & prospect follow-up', 'Lead generation & follow-up melalui WhatsApp'),
+      copy('CRM management & customer segmentation', 'Manajemen CRM & segmentasi pelanggan'),
+    ],
     icon: 'sales',
   },
   {
@@ -78,6 +85,11 @@ export const professionalExperiences: SalesExperience[] = [
       copy('Built prospect databases of retailers, contractors, and pharmaceutical distributors with potential railway logistics needs through business research and relevant communities.', 'Membangun database prospek retailer, kontraktor, dan distributor farmasi yang berpotensi membutuhkan logistik kereta api melalui riset bisnis dan komunitas yang relevan.'),
       copy('Introduced railway logistics services through individual outreach to each prospect.', 'Memperkenalkan layanan logistik kereta api melalui outreach individual kepada setiap prospek.'),
       copy('Engaged procurement representatives and business owners to uncover shipping requirements, present service solutions, and follow up on business opportunities.', 'Berinteraksi dengan perwakilan procurement dan pemilik bisnis untuk menggali kebutuhan pengiriman, menyampaikan solusi layanan, dan menindaklanjuti peluang bisnis.'),
+    ],
+    highlights: [
+      copy('B2B prospect research & database development', 'Riset prospek B2B & pengembangan database'),
+      copy('Retailer, contractor & pharmaceutical distributor outreach', 'Outreach retailer, kontraktor & distributor farmasi'),
+      copy('Needs identification, service presentation & follow-up', 'Identifikasi kebutuhan, presentasi layanan & follow-up'),
     ],
     icon: 'logistics',
   },
@@ -99,6 +111,11 @@ export const professionalExperiences: SalesExperience[] = [
           copy('Achieved the inventory target of under 10 Days on Hand by working closely with suppliers and material planners on deliveries, while maintaining warehouse space and cost efficiency.', 'Mencapai target inventori di bawah 10 Days on Hand dengan bekerja sama erat dengan supplier dan material planner dalam pengiriman, sambil menjaga kapasitas gudang dan efisiensi biaya.'),
           copy('Delivered materials 100% on time to the planner\'s actual requests by managing import clearance with 3PL, monitoring customs channel status, and expediting documentation and SPBB release.', 'Mengirimkan material 100% tepat waktu sesuai permintaan aktual planner dengan mengelola Customs Clearance impor bersama 3PL, memantau status jalur Customs, dan mempercepat dokumen serta rilis SPBB.'),
         ],
+        highlights: [
+          copy('USD 25,000+ monthly 3PL savings', 'Penghematan 3PL USD 25.000+ per bulan'),
+          copy('Under 10 Days on Hand inventory target', 'Target inventori di bawah 10 Days on Hand'),
+          copy('100% on-time material delivery', '100% pengiriman material tepat waktu'),
+        ],
       },
       {
         title: copy('Project Buyer', 'Project Buyer'),
@@ -108,8 +125,14 @@ export const professionalExperiences: SalesExperience[] = [
           copy('Reduced raw material delivery costs by over USD 30,000 by leveraging 3PL logistics and optimizing shipping schedules.', 'Menurunkan biaya pengiriman raw material lebih dari USD 30.000 dengan memanfaatkan logistik 3PL dan optimasi jadwal pengiriman.'),
           copy('Achieved savings of over 23% per negotiation and 100% on-budget completion for projects worth USD 3,641,942 by monitoring and controlling spend against each project\'s allocated budget.', 'Mencapai penghematan lebih dari 23% per negosiasi dan 100% proyek selesai sesuai anggaran untuk proyek senilai USD 3.641.942 dengan memantau dan mengendalikan spend terhadap anggaran yang dialokasikan untuk setiap proyek.'),
         ],
+        highlights: [
+          copy('98% on-time delivery with 0% aging PO', '98% on-time delivery dengan 0% aging PO'),
+          copy('23%+ savings per negotiation', 'Penghematan 23%+ per negosiasi'),
+          copy('USD 3,641,942 projects completed within budget', 'Proyek USD 3.641.942 selesai sesuai anggaran'),
+        ],
       },
     ],
+    highlights: [],
     icon: 'commercial',
   },
   {
@@ -126,6 +149,11 @@ export const professionalExperiences: SalesExperience[] = [
       copy('Generated over IDR 500 million in cost savings within three months by developing and executing sourcing strategies.', 'Menghasilkan penghematan biaya lebih dari IDR 500 juta dalam tiga bulan melalui penyusunan dan eksekusi strategi sourcing.'),
       copy('Mitigated lead-time delay and stockout risk by expanding vendor partnerships and developing alternative sourcing channels.', 'Mengurangi risiko keterlambatan lead time dan stockout dengan memperluas kemitraan vendor dan mengembangkan jalur sourcing alternatif.'),
       copy('All figures above are procurement cost savings, not sales revenue.', 'Seluruh angka di atas merupakan penghematan biaya procurement, bukan revenue sales.'),
+    ],
+    highlights: [
+      copy('12% average cost reduction across 144 items', 'Penurunan biaya rata-rata 12% untuk 144 item'),
+      copy('IDR 500M+ procurement savings in three months', 'Penghematan procurement IDR 500M+ dalam tiga bulan'),
+      copy('Vendor expansion & alternative sourcing', 'Perluasan vendor & alternative sourcing'),
     ],
     icon: 'commercial',
   },
@@ -147,6 +175,11 @@ export const professionalExperiences: SalesExperience[] = [
       copy('Developed the service value proposition and business positioning.', 'Mengembangkan value proposition layanan dan posisi bisnis.'),
       copy('Designed service workflows covering supplier identification, RFQ management, quotation comparison, and negotiation support.', 'Merancang alur layanan yang mencakup identifikasi supplier, pengelolaan RFQ, perbandingan penawaran, dan dukungan negosiasi.'),
       copy('Took ownership of business development, service design, and operational development.', 'Mengambil ownership atas business development, service design, dan pengembangan operasional.'),
+    ],
+    highlights: [
+      copy('Digital-supported B2B sourcing service initiative', 'Inisiatif layanan sourcing B2B berdukungan digital'),
+      copy('Procurement workflow platform development', 'Pengembangan platform workflow procurement'),
+      copy('Business positioning, outreach & sourcing workflows', 'Business positioning, outreach & sourcing workflows'),
     ],
     icon: 'initiative',
   },

@@ -22,6 +22,7 @@ import { SalesNav } from '@/components/SalesNav';
 import { Reveal } from '@/components/Reveal';
 import { CompanyLogo } from '@/components/CompanyLogo';
 import { ProjectsSection } from '@/components/ProjectsSection';
+import { InnovationSection } from '@/components/InnovationSection';
 import { CaseStudyModal } from '@/components/CaseStudyModal';
 import { LanguageProvider, useLanguage } from '@/i18n/LanguageContext';
 import { contact, education, projects } from '@/data/portfolio';
@@ -40,6 +41,8 @@ import {
 } from '@/data/sales';
 
 const companyLogos: Record<string, string> = {
+  'Kunkwan Indonesia': '/logos/image copy 2.png',
+  'Jalur Lintas Logistik': '/logos/image copy.png',
   'Collins Aerospace (Safran)': '/logos/SAF.PA_BIG.png',
   'Rexline Engineering Indonesia': '/logos/image.png',
   'Hombar Sourcing': '/logos/LOGO.jpeg',
@@ -114,6 +117,7 @@ function SalesContent() {
         </section>
 
         <ProjectsSection onOpenCase={setActiveCaseId} />
+        <InnovationSection />
         <EducationSection language={language} />
         <ContactSection language={language} />
       </main>
@@ -129,7 +133,7 @@ function ExperienceCard({ experience, language, delay }: { experience: SalesExpe
   const Icon = experienceIcons[experience.icon];
   return (
     <Reveal delay={delay}>
-      <article className="rounded-xl border border-navy-100 bg-white p-6 shadow-sm transition-all hover:border-navy-300 hover:shadow-md sm:p-8">
+      <article className="rounded-xl border border-navy-100 bg-white p-4 shadow-sm transition-all hover:border-navy-300 hover:shadow-md sm:p-5">
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-start gap-4">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent-50 text-accent-600"><Icon className="h-5 w-5" /></span>
@@ -137,14 +141,12 @@ function ExperienceCard({ experience, language, delay }: { experience: SalesExpe
           </div>
           {companyLogos[experience.company] && <div className="flex h-10 shrink-0 items-center justify-center rounded-md bg-white px-2 shadow-sm ring-1 ring-navy-100"><CompanyLogo src={companyLogos[experience.company]} name={experience.company} /></div>}
         </div>
-        <p className="mt-5 text-sm leading-relaxed text-navy-700">{text(experience.summary, language)}</p>
-        {experience.bullets.length > 0 && (
-          <ul className="mt-5 space-y-2">{experience.bullets.map((bullet) => <li key={bullet.en} className="flex gap-2 text-sm leading-relaxed text-navy-700"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-500" />{text(bullet, language)}</li>)}</ul>
-        )}
+        <p className="mt-3 text-sm leading-relaxed text-navy-700">{text(experience.summary, language)}</p>
+        <div className="mt-4 flex flex-wrap gap-2">{experience.highlights.map((highlight) => <span key={highlight.en} className="rounded-full border border-navy-200 bg-navy-50 px-2.5 py-1 text-[11px] font-medium leading-snug text-navy-700">{text(highlight, language)}</span>)}</div>
         {experience.roles?.map((role) => (
-          <div key={role.title.en} className="mt-6 rounded-lg border border-navy-100 bg-navy-50 p-4">
-            <p className="text-sm font-bold text-navy-900">{text(role.title, language)}</p>
-            <ul className="mt-3 space-y-2">{role.bullets.map((bullet) => <li key={bullet.en} className="flex gap-2 text-sm leading-relaxed text-navy-700"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-500" />{text(bullet, language)}</li>)}</ul>
+          <div key={role.title.en} className="mt-4 rounded-lg border border-navy-100 bg-navy-50 p-3">
+            <p className="text-xs font-bold uppercase tracking-wide text-navy-900">{text(role.title, language)}</p>
+            <div className="mt-2 flex flex-wrap gap-2">{role.highlights.map((highlight) => <span key={highlight.en} className="rounded-full border border-navy-200 bg-white px-2.5 py-1 text-[11px] font-medium leading-snug text-navy-700">{text(highlight, language)}</span>)}</div>
           </div>
         ))}
       </article>
