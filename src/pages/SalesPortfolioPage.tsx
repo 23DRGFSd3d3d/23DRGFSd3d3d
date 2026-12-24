@@ -51,8 +51,12 @@ const metricIcons: Record<SalesMetric['icon'], LucideIcon> = { performance: Tren
 const capabilityIcons: Record<SalesCapability['icon'], LucideIcon> = { lead: Target, customer: MessageCircle, commercial: Handshake, market: Search, solution: Users, ownership: BadgeCheck };
 
 const profile = copy(
-  'An early-career commercial professional with direct experience in sales execution, lead generation, and prospect follow-up, an entrepreneurial B2B sourcing initiative, and commercial and operational understanding from Procurement, Strategic Sourcing, and Supply Chain roles. I combine customer-facing experience with the ability to understand customer needs and organizational purchasing decisions.',
-  'Profesional komersial early-career dengan pengalaman langsung dalam eksekusi sales, lead generation, dan tindak lanjut prospek, inisiatif kewirausahaan sourcing B2B, serta pemahaman komersial dan operasional dari peran Procurement, Strategic Sourcing, dan Supply Chain. Saya menggabungkan pengalaman berhadapan dengan pelanggan dengan kemampuan memahami kebutuhan pelanggan dan keputusan pembelian organisasi.'
+  'I bring hands-on experience in identifying prospects, initiating customer conversations, understanding business requirements, and following up on commercial opportunities. My background in Procurement and Strategic Sourcing also provides an understanding of organizational purchasing decisions, supplier evaluation, and commercial considerations.',
+  'Saya memiliki pengalaman langsung dalam mengidentifikasi prospek, memulai percakapan dengan pelanggan, memahami kebutuhan bisnis, dan menindaklanjuti peluang komersial. Latar belakang saya di Procurement dan Strategic Sourcing juga memberi pemahaman tentang keputusan pembelian organisasi, evaluasi supplier, dan pertimbangan komersial.'
+);
+const profileDirection = copy(
+  'I am motivated to develop further in sales, business development, and commercial management through direct execution, continuous learning, and measurable business contributions.',
+  'Saya termotivasi untuk berkembang lebih lanjut di bidang sales, business development, dan commercial management melalui eksekusi langsung, pembelajaran berkelanjutan, dan kontribusi bisnis yang terukur.'
 );
 
 const experienceOrder = [
@@ -80,11 +84,11 @@ function SalesContent() {
         <section id="overview" className="bg-navy-950 pb-20 pt-36 text-white sm:pb-24 sm:pt-44">
           <div className="mx-auto max-w-6xl px-6">
             <Reveal>
-              <p className="text-[11px] font-bold uppercase tracking-widest2 text-accent-300">{t(copy('Management Trainee Sales Candidate', 'Kandidat Management Trainee Sales'))}</p>
+              <p className="text-[11px] font-bold uppercase tracking-widest2 text-accent-300">{t(copy('Sales Management Trainee Candidate', 'Kandidat Sales Management Trainee'))}</p>
               <h1 className="mt-4 text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">Aldiko Banjar Nahor</h1>
               <div className="mt-6 h-1 w-16 bg-accent-500" />
               <p className="mt-6 max-w-3xl text-xs font-bold uppercase leading-relaxed tracking-widest2 text-navy-200 sm:text-sm">Sales &amp; Business Development | B2B Customer Growth</p>
-              <p className="mt-5 max-w-3xl text-base leading-relaxed text-navy-100 sm:text-lg">{t(copy('Early-career commercial professional with hands-on experience in sales execution, lead generation, and prospect follow-up — supported by a B2B sourcing initiative and commercial and operational understanding from Procurement, Strategic Sourcing, and Supply Chain.', 'Profesional komersial early-career dengan pengalaman langsung dalam eksekusi sales, lead generation, dan tindak lanjut prospek — didukung inisiatif sourcing B2B serta pemahaman komersial dan operasional dari Procurement, Strategic Sourcing, dan Supply Chain.'))}</p>
+              <p className="mt-5 max-w-3xl text-base leading-relaxed text-navy-100 sm:text-lg">{t(copy('Early-career commercial professional with hands-on experience in lead generation, B2B prospecting, customer engagement, and sales follow-up. Complemented by entrepreneurial experience building a B2B sourcing initiative and commercial understanding gained through Procurement and Supply Chain roles.', 'Profesional komersial early-career dengan pengalaman langsung dalam lead generation, prospecting B2B, customer engagement, dan sales follow-up. Diperkuat oleh pengalaman kewirausahaan dalam membangun inisiatif sourcing B2B serta pemahaman komersial dari peran Procurement dan Supply Chain.'))}</p>
               <div className="mt-9 flex flex-wrap gap-4"><a href="#experience" className="inline-flex items-center gap-2 rounded bg-accent-600 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-accent-700">{t(copy('Explore Professional Experience', 'Lihat Pengalaman Profesional'))}<ArrowRight className="h-4 w-4" /></a><a href="#contact" className="rounded border border-white/30 px-6 py-3 text-sm font-bold text-white transition-colors hover:border-accent-300 hover:text-accent-300">{t(copy('Contact Me', 'Hubungi Saya'))}</a></div>
             </Reveal>
           </div>
@@ -92,7 +96,7 @@ function SalesContent() {
 
         <section id="profile" className="bg-white py-20 sm:py-24">
           <div className="mx-auto max-w-6xl px-6">
-            <Reveal><SectionEyebrow label={t(copy('Profile', 'Profil'))} /><h2 className="text-3xl font-bold text-navy-950 sm:text-4xl">{t(copy('Early-career, execution-focused, and ready to grow in Sales', 'Early-career, berorientasi eksekusi, dan siap berkembang di Sales'))}</h2><p className="mt-5 max-w-4xl text-lg leading-relaxed text-navy-700">{t(profile)}</p></Reveal>
+            <Reveal><SectionEyebrow label={t(copy('Profile', 'Profil'))} /><h2 className="text-3xl font-bold text-navy-950 sm:text-4xl">{t(copy('Customer-focused, commercially aware, and ready to grow in Sales', 'Berfokus pada pelanggan, memiliki kesadaran komersial, dan siap berkembang di Sales'))}</h2><div className="mt-5 max-w-4xl space-y-4 text-lg leading-relaxed text-navy-700"><p>{t(profile)}</p><p>{t(profileDirection)}</p></div></Reveal>
             <div className="mt-12 grid gap-4 md:grid-cols-3">{salesCapabilities.map((capability, index) => <CapabilityCard key={capability.title.en} capability={capability} language={language} delay={index * 70} />)}</div>
           </div>
         </section>
