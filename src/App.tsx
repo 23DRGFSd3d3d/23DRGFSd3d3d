@@ -1,6 +1,5 @@
 import { LanguageProvider } from '@/i18n/LanguageContext';
 import { NotFoundPage } from '@/pages/NotFoundPage';
-import { ProcurementPortfolioPage } from '@/pages/ProcurementPortfolioPage';
 import { SalesPortfolioPage } from '@/pages/SalesPortfolioPage';
 
 function normalizePath(pathname: string) {
@@ -13,8 +12,6 @@ export default function App() {
 
   switch (path) {
     case '/':
-    case '/procurement':
-      return <ProcurementPortfolioPage />;
     case '/sales':
       return <SalesPortfolioPage />;
     default:
