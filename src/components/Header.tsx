@@ -83,7 +83,6 @@ export function Header() {
         </nav>
 
         <div className="ml-auto flex items-center gap-3">
-          <a href="/sales" className="hidden text-[11px] font-bold text-accent-300 transition-colors hover:text-white sm:inline">{t('Sales Portfolio')}</a>
           <div className="flex items-center rounded border border-white/20 bg-white/5 p-0.5 text-[11px] font-bold tracking-wide">
             <button
               type="button"
@@ -120,7 +119,6 @@ export function Header() {
 
       {open && (
         <nav className="border-t border-white/10 bg-navy-950/95 px-6 pb-6 pt-2 backdrop-blur xl:hidden">
-          <a href="/sales" onClick={() => setOpen(false)} className="block border-b border-white/10 py-2.5 text-sm font-bold text-accent-300 transition-colors hover:text-white">{t('Sales Portfolio')}</a>
           {links.map((link) => (
             <a
               key={link.href}

@@ -312,7 +312,6 @@ const indonesian: Record<string, string> = {
   '4 weeks': '4 minggu',
   '5 weeks': '5 minggu',
   '3 weeks': '3 minggu',
-  'Sales Portfolio': 'Portfolio Sales',
 };
 
 interface LanguageContextValue {
