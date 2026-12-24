@@ -7,8 +7,8 @@ const links = [
   { href: '#overview', label: copy('Overview', 'Ringkasan') },
   { href: '#profile', label: copy('Profile', 'Profil') },
   { href: '#experience', label: copy('Professional Experience', 'Pengalaman Profesional') },
-  { href: '#achievements', label: copy('Achievements', 'Pencapaian') },
-  { href: '#education', label: copy('Education & Projects', 'Pendidikan & Proyek') },
+  { href: '#projects', label: copy('Projects', 'Proyek') },
+  { href: '#education', label: copy('Education', 'Pendidikan') },
   { href: '#contact', label: copy('Contact', 'Kontak') },
 ];
 const sectionIds = links.map((link) => link.href.slice(1));

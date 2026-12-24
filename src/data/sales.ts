@@ -20,6 +20,7 @@ export interface SalesExperience {
   company: string;
   role: LocalizedText;
   period: LocalizedText;
+  workArrangement?: LocalizedText;
   group: ExperienceGroup;
   summary: LocalizedText;
   bullets: LocalizedText[];
@@ -54,6 +55,7 @@ export const professionalExperiences: SalesExperience[] = [
     company: 'Kunkwan Indonesia',
     role: copy('Brand Officer', 'Brand Officer'),
     period: copy('March 2026 – Present', 'Maret 2026 – Saat Ini'),
+    workArrangement: copy('Remote', 'Remote'),
     group: 'sales',
     summary: copy(
       'Customer-facing sales role focused on lead generation, prospect follow-up, consultation bookings, and CRM-based prospect management.',
@@ -76,6 +78,7 @@ export const professionalExperiences: SalesExperience[] = [
     company: 'Jalur Lintas Logistik',
     role: copy('Sales Freelance — Railway Logistics Services', 'Sales Freelance — Layanan Logistik Kereta Api'),
     period: copy('November 2025 – March 2026', 'November 2025 – Maret 2026'),
+    workArrangement: copy('Remote / Freelance', 'Remote / Freelance'),
     group: 'sales',
     summary: copy(
       'B2B sales role focused on business research, needs identification, service presentation, and sales follow-up for railway logistics services.',

@@ -33,7 +33,6 @@ import {
   salesCapabilities,
   salesMetrics,
   text,
-  type ExperienceGroup,
   type LocalizedText,
   type SalesCapability,
   type SalesExperience,
@@ -56,7 +55,13 @@ const profile = copy(
   'Profesional komersial early-career dengan pengalaman langsung dalam eksekusi sales, lead generation, dan tindak lanjut prospek, inisiatif kewirausahaan sourcing B2B, serta pemahaman komersial dan operasional dari peran Procurement, Strategic Sourcing, dan Supply Chain. Saya menggabungkan pengalaman berhadapan dengan pelanggan dengan kemampuan memahami kebutuhan pelanggan dan keputusan pembelian organisasi.'
 );
 
-const groupOrder: ExperienceGroup[] = ['sales', 'commercial', 'initiative'];
+const experienceOrder = [
+  'Kunkwan Indonesia',
+  'Jalur Lintas Logistik',
+  'Hombar Sourcing',
+  'Rexline Engineering Indonesia',
+  'Collins Aerospace (Safran)',
+] as const;
 
 export function SalesPortfolioPage() {
   return <LanguageProvider><SalesContent /></LanguageProvider>;
@@ -96,12 +101,15 @@ function SalesContent() {
           <div className="mx-auto max-w-3xl px-6">
             <Reveal><SectionEyebrow label={t(copy('Professional Experience', 'Pengalaman Profesional'))} /><h2 className="text-3xl font-bold text-navy-950 sm:text-4xl">{t(copy('From direct sales execution to commercial understanding', 'Dari eksekusi sales langsung menuju pemahaman komersial'))}</h2><p className="mt-4 text-base leading-relaxed text-navy-700">{t(copy('Direct sales roles lead this section, supported by procurement experience that sharpens commercial judgment and an entrepreneurial initiative that demonstrates business development ownership.', 'Peran sales langsung menjadi fokus bagian ini, didukung pengalaman procurement yang mempertajam pertimbangan komersial serta inisiatif kewirausahaan yang menunjukkan ownership dalam business development.'))}</p></Reveal>
             <div className="mt-12 space-y-6">
-              {groupOrder.map((group) => {
-                const groupExperiences = professionalExperiences.filter((experience) => experience.group === group);
+              {experienceOrder.map((company, index) => {
+                const experience = professionalExperiences.find((item) => item.company === company);
+                if (!experience) return null;
+                const previous = index > 0 ? professionalExperiences.find((item) => item.company === experienceOrder[index - 1]) : undefined;
+                const showGroupLabel = !previous || previous.group !== experience.group;
                 return (
-                  <div key={group}>
-                    <p className="mb-4 text-[11px] font-bold uppercase tracking-widest2 text-navy-500">{t(groupLabels[group])}</p>
-                    <div className="space-y-6">{groupExperiences.map((experience, index) => <ExperienceCard key={experience.company} experience={experience} language={language} delay={index * 80} />)}</div>
+                  <div key={experience.company}>
+                    {showGroupLabel && <p className="mb-3 text-[11px] font-bold uppercase tracking-widest2 text-navy-500">{t(groupLabels[experience.group])}</p>}
+                    <ExperienceCard experience={experience} language={language} delay={index * 80} />
                   </div>
                 );
               })}
@@ -137,7 +145,7 @@ function ExperienceCard({ experience, language, delay }: { experience: SalesExpe
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-start gap-4">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent-50 text-accent-600"><Icon className="h-5 w-5" /></span>
-            <div><h3 className="text-lg font-bold text-navy-950">{experience.company}</h3><p className="mt-1 text-sm font-medium text-navy-800">{text(experience.role, language)}</p><p className="mt-0.5 text-xs text-navy-500">{text(experience.period, language)}</p></div>
+            <div><h3 className="text-lg font-bold text-navy-950">{experience.company}</h3><p className="mt-1 text-sm font-medium text-navy-800">{text(experience.role, language)}</p><div className="mt-1 flex flex-wrap items-center gap-2"><p className="text-xs text-navy-500">{text(experience.period, language)}</p>{experience.workArrangement && <span className="rounded-full border border-accent-200 bg-accent-50 px-2 py-0.5 text-[10px] font-bold text-accent-700">{text(experience.workArrangement, language)}</span>}</div></div>
           </div>
           {companyLogos[experience.company] && <div className="flex h-10 shrink-0 items-center justify-center rounded-md bg-white px-2 shadow-sm ring-1 ring-navy-100"><CompanyLogo src={companyLogos[experience.company]} name={experience.company} /></div>}
         </div>
