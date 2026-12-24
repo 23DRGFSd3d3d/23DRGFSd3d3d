@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   ArrowRight,
   BadgeCheck,
@@ -19,6 +20,9 @@ import {
 } from 'lucide-react';
 import { SalesNav } from '@/components/SalesNav';
 import { Reveal } from '@/components/Reveal';
+import { CompanyLogo } from '@/components/CompanyLogo';
+import { ProjectsSection } from '@/components/ProjectsSection';
+import { CaseStudyModal } from '@/components/CaseStudyModal';
 import { LanguageProvider, useLanguage } from '@/i18n/LanguageContext';
 import { contact, education, projects } from '@/data/portfolio';
 import {
@@ -35,7 +39,11 @@ import {
   type SalesMetric,
 } from '@/data/sales';
 
-const salesProjectIds = ['project-03', 'project-04', 'project-05'];
+const companyLogos: Record<string, string> = {
+  'Collins Aerospace (Safran)': '/logos/SAF.PA_BIG.png',
+  'Rexline Engineering Indonesia': '/logos/image.png',
+  'Hombar Sourcing': '/logos/LOGO.jpeg',
+};
 const experienceIcons: Record<SalesExperience['icon'], LucideIcon> = { sales: TrendingUp, logistics: Route, commercial: Briefcase, initiative: Lightbulb };
 const metricIcons: Record<SalesMetric['icon'], LucideIcon> = { performance: TrendingUp, project: Briefcase, savings: CircleDollarSign, cost: LineChart, delivery: BadgeCheck, negotiation: Handshake };
 const capabilityIcons: Record<SalesCapability['icon'], LucideIcon> = { lead: Target, customer: MessageCircle, commercial: Handshake, market: Search, solution: Users, ownership: BadgeCheck };
@@ -52,9 +60,10 @@ export function SalesPortfolioPage() {
 }
 
 function SalesContent() {
-  const { language, t: tShared } = useLanguage();
+  const { language } = useLanguage();
   const t = (value: LocalizedText): string => text(value, language);
-  const selectedProjects = projects.filter((project) => salesProjectIds.includes(project.id));
+  const [activeCaseId, setActiveCaseId] = useState<string | null>(null);
+  const activeProject = projects.find((project) => project.id === activeCaseId);
 
   return (
     <div className="bg-white font-sans text-navy-900 antialiased">
@@ -104,9 +113,11 @@ function SalesContent() {
           </div>
         </section>
 
-        <EducationProjectsSection language={language} tShared={tShared} selectedProjects={selectedProjects} />
+        <ProjectsSection onOpenCase={setActiveCaseId} />
+        <EducationSection language={language} />
         <ContactSection language={language} />
       </main>
+      {activeProject && <CaseStudyModal project={activeProject} onClose={() => setActiveCaseId(null)} />}
       <footer className="bg-navy-950 py-8 text-center"><p className="text-xs text-navy-300">© {new Date().getFullYear()} Aldiko Banjar Nahor. {t(copy('All rights reserved.', 'Hak cipta dilindungi.'))}</p></footer>
     </div>
   );
@@ -119,9 +130,12 @@ function ExperienceCard({ experience, language, delay }: { experience: SalesExpe
   return (
     <Reveal delay={delay}>
       <article className="rounded-xl border border-navy-100 bg-white p-6 shadow-sm transition-all hover:border-navy-300 hover:shadow-md sm:p-8">
-        <div className="flex items-start gap-4">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent-50 text-accent-600"><Icon className="h-5 w-5" /></span>
-          <div><h3 className="text-lg font-bold text-navy-950">{experience.company}</h3><p className="mt-1 text-sm font-medium text-navy-800">{text(experience.role, language)}</p><p className="mt-0.5 text-xs text-navy-500">{text(experience.period, language)}</p></div>
+        <div className="flex items-start justify-between gap-4">
+          <div className="flex items-start gap-4">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent-50 text-accent-600"><Icon className="h-5 w-5" /></span>
+            <div><h3 className="text-lg font-bold text-navy-950">{experience.company}</h3><p className="mt-1 text-sm font-medium text-navy-800">{text(experience.role, language)}</p><p className="mt-0.5 text-xs text-navy-500">{text(experience.period, language)}</p></div>
+          </div>
+          {companyLogos[experience.company] && <div className="flex h-10 shrink-0 items-center justify-center rounded-md bg-white px-2 shadow-sm ring-1 ring-navy-100"><CompanyLogo src={companyLogos[experience.company]} name={experience.company} /></div>}
         </div>
         <p className="mt-5 text-sm leading-relaxed text-navy-700">{text(experience.summary, language)}</p>
         {experience.bullets.length > 0 && (
@@ -165,35 +179,26 @@ function CapabilityCard({ capability, language, delay }: { capability: SalesCapa
   );
 }
 
-function EducationProjectsSection({ language, tShared, selectedProjects }: { language: 'en' | 'id'; tShared: (value: string) => string; selectedProjects: typeof projects }) {
+function EducationSection({ language }: { language: 'en' | 'id' }) {
   const id = language === 'id';
   return (
     <section id="education" className="bg-navy-50 py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-6">
-        <Reveal><SectionEyebrow label={id ? 'Pendidikan & Proyek' : 'Education & Projects'} /><h2 className="text-3xl font-bold text-navy-950 sm:text-4xl">{id ? 'Pendidikan dan proyek yang memperkuat pola pikir komersial' : 'Education and projects that reinforce commercial thinking'}</h2></Reveal>
-        <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_1.4fr]">
+        <Reveal><SectionEyebrow label={id ? 'Pendidikan & Proyek' : 'Education & Projects'} /><h2 className="text-3xl font-bold text-navy-950 sm:text-4xl">{id ? 'Pendidikan dan pengembangan profesional' : 'Education and professional development'}</h2></Reveal>
+        <div className="mt-10 grid gap-6 lg:grid-cols-2">
           <Reveal>
-            <div className="rounded-xl border border-navy-100 bg-white p-6">
+            <div className="h-full rounded-xl border border-navy-100 bg-white p-6">
               <p className="text-lg font-bold text-navy-950">{id ? 'Gelar Sarjana Teknik Industri' : education.degree}</p>
               <p className="mt-2 text-sm text-navy-700">{education.school}</p>
               <p className="mt-1 text-xs text-navy-500">{id ? 'Agustus 2019 – Juni 2023' : education.period}</p>
-              <p className="mt-4 mb-3 text-[11px] font-bold uppercase tracking-widest2 text-navy-500">{id ? 'Pelatihan & Sertifikasi' : 'Training & Certification'}</p>
+            </div>
+          </Reveal>
+          <Reveal delay={100}>
+            <div className="h-full rounded-xl border border-navy-100 bg-white p-6">
+              <p className="mb-4 text-[11px] font-bold uppercase tracking-widest2 text-navy-500">{id ? 'Pelatihan & Sertifikasi' : 'Training & Certification'}</p>
               <div className="space-y-3">{education.courses.map((course) => <div key={course.name} className="border-l-2 border-accent-400 pl-3"><p className="text-sm font-medium text-navy-800">{course.name}</p><p className="mt-0.5 text-xs text-navy-500">{course.provider} · {course.year}</p></div>)}</div>
             </div>
           </Reveal>
-          <div className="grid gap-4">
-            {selectedProjects.map((project, index) => (
-              <Reveal key={project.id} delay={index * 80}>
-                <article className="rounded-xl border border-navy-100 bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-accent-300 hover:shadow-lg">
-                  <p className="text-[10px] font-bold uppercase tracking-widest2 text-accent-600">{tShared(`Project ${project.number}`)}</p>
-                  <h3 className="mt-2 text-base font-bold leading-snug text-navy-950">{tShared(project.title)}</h3>
-                  <p className="mt-1 text-xs font-medium text-navy-600">{project.company}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-navy-700">{tShared(project.overview)}</p>
-                  <p className="mt-4 rounded bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-700">{tShared(project.keyResult)}</p>
-                </article>
-              </Reveal>
-            ))}
-          </div>
         </div>
       </div>
     </section>
