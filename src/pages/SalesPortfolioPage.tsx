@@ -2,7 +2,6 @@ import {
   ArrowRight,
   BadgeCheck,
   Briefcase,
-  Building2,
   CheckCircle2,
   CircleDollarSign,
   Factory,
