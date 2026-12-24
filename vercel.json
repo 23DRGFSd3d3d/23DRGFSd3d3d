@@ -1,6 +1,5 @@
 {
   "rewrites": [
-    { "source": "/procurement", "destination": "/" },
-    { "source": "/procurement/", "destination": "/" }
+    { "source": "/(.*)", "destination": "/" }
   ]
 }
