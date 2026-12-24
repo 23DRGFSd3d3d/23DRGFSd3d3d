@@ -8,12 +8,21 @@ export interface LocalizedText {
 export const copy = (en: string, id: string): LocalizedText => ({ en, id });
 export const text = (value: LocalizedText, language: Language): string => value[language];
 
+export type ExperienceGroup = 'sales' | 'commercial' | 'initiative';
+
+export interface SalesRole {
+  title: LocalizedText;
+  bullets: LocalizedText[];
+}
+
 export interface SalesExperience {
   company: string;
   role: LocalizedText;
   period: LocalizedText;
+  group: ExperienceGroup;
   summary: LocalizedText;
   bullets: LocalizedText[];
+  roles?: SalesRole[];
   icon: 'sales' | 'logistics' | 'commercial' | 'initiative';
 }
 
@@ -30,85 +39,76 @@ export interface SalesCapability {
   icon: 'lead' | 'customer' | 'commercial' | 'market' | 'solution' | 'ownership';
 }
 
-export const salesExperiences: SalesExperience[] = [
+export const groupLabels: Record<ExperienceGroup, LocalizedText> = {
+  sales: copy('Direct Sales Experience', 'Pengalaman Sales Langsung'),
+  commercial: copy('Procurement & Commercial Experience', 'Pengalaman Procurement & Komersial'),
+  initiative: copy('Entrepreneurial & Business Development', 'Kewirausahaan & Business Development'),
+};
+
+/* Professional Experience — exact CV order:
+   Kunkwan → Jalur Lintas → Collins Aerospace → Rexline → Hombar. */
+export const professionalExperiences: SalesExperience[] = [
   {
     company: 'Kunkwan Indonesia',
     role: copy('Brand Officer', 'Brand Officer'),
     period: copy('March 2026 – Present', 'Maret 2026 – Saat Ini'),
+    group: 'sales',
     summary: copy(
       'Customer-facing sales role focused on lead generation, prospect follow-up, consultation bookings, and CRM-based prospect management.',
       'Peran sales yang berfokus pada lead generation, tindak lanjut prospek, booking konsultasi, dan pengelolaan prospek berbasis CRM.'
     ),
     bullets: [
-      copy('Ranked Top 3 among monthly sales performers through consistent prospect follow-up and consultation booking activities.', 'Meraih peringkat Top 3 performa sales bulanan melalui konsistensi tindak lanjut prospek dan aktivitas booking konsultasi.'),
-      copy('Generated leads through targeted WhatsApp outreach and managed prospective customer interactions and follow-up activities.', 'Menghasilkan leads melalui outreach WhatsApp yang terarah serta mengelola interaksi dan tindak lanjut dengan calon pelanggan.'),
-      copy('Used CRM activities and customer segmentation to support prospect management.', 'Menggunakan aktivitas CRM dan segmentasi pelanggan untuk mendukung pengelolaan prospek.'),
-      copy('Analyzed course offerings and relevant online communities to identify potential customer opportunities.', 'Menganalisis penawaran kursus dan komunitas online yang relevan untuk mengidentifikasi peluang calon pelanggan.'),
+      copy('Ranked Top 3 among monthly sales performers by following up with prospective customers to drive consultation bookings.', 'Meraih peringkat Top 3 performa sales bulanan dengan melakukan tindak lanjut calon pelanggan untuk mendorong booking konsultasi.'),
+      copy('Generated leads through targeted WhatsApp outreach.', 'Menghasilkan leads melalui outreach WhatsApp yang terarah.'),
+      copy('Managed prospect information and engagement activity in the CRM system.', 'Mengelola informasi prospek dan aktivitas engagement di sistem CRM.'),
+      copy('Identified customer segments by studying course offerings and mapping relevant online communities and WhatsApp groups.', 'Mengidentifikasi segmen pelanggan dengan mempelajari penawaran kursus serta memetakan komunitas online dan grup WhatsApp yang relevan.'),
     ],
     icon: 'sales',
   },
   {
     company: 'Jalur Lintas Logistik',
-    role: copy('Freelance Sales — Railway Logistics Services', 'Freelance Sales — Layanan Logistik Kereta Api'),
+    role: copy('Sales Freelance — Railway Logistics Services', 'Sales Freelance — Layanan Logistik Kereta Api'),
     period: copy('November 2025 – March 2026', 'November 2025 – Maret 2026'),
+    group: 'sales',
     summary: copy(
-      'B2B sales role focused on prospect research, service introduction, needs identification, and opportunity follow-up for railway logistics services.',
-      'Peran sales B2B yang berfokus pada riset prospek, perkenalan layanan, identifikasi kebutuhan, dan tindak lanjut peluang untuk layanan logistik kereta api.'
+      'B2B sales role focused on business research, needs identification, service presentation, and sales follow-up for railway logistics services.',
+      'Peran sales B2B yang berfokus pada riset bisnis, identifikasi kebutuhan, presentasi layanan, dan tindak lanjut penjualan untuk layanan logistik kereta api.'
     ),
     bullets: [
-      copy('Built prospect databases covering retailers, contractors, and pharmaceutical distributors.', 'Membangun database prospek yang mencakup retailer, kontraktor, dan distributor farmasi.'),
-      copy('Conducted individual outreach to potential business customers and introduced railway logistics services.', 'Melakukan outreach individual kepada calon pelanggan bisnis dan memperkenalkan layanan logistik kereta api.'),
-      copy('Engaged procurement representatives and business owners to identify logistics and shipping requirements.', 'Berinteraksi dengan perwakilan procurement dan pemilik bisnis untuk mengidentifikasi kebutuhan logistik dan pengiriman.'),
-      copy('Followed up with prospects to develop potential business opportunities.', 'Melakukan tindak lanjut dengan prospek untuk mengembangkan peluang bisnis potensial.'),
+      copy('Built prospect databases of retailers, contractors, and pharmaceutical distributors with potential railway logistics needs through business research and relevant communities.', 'Membangun database prospek retailer, kontraktor, dan distributor farmasi yang berpotensi membutuhkan logistik kereta api melalui riset bisnis dan komunitas yang relevan.'),
+      copy('Introduced railway logistics services through individual outreach to each prospect.', 'Memperkenalkan layanan logistik kereta api melalui outreach individual kepada setiap prospek.'),
+      copy('Engaged procurement representatives and business owners to uncover shipping requirements, present service solutions, and follow up on business opportunities.', 'Berinteraksi dengan perwakilan procurement dan pemilik bisnis untuk menggali kebutuhan pengiriman, menyampaikan solusi layanan, dan menindaklanjuti peluang bisnis.'),
     ],
     icon: 'logistics',
   },
-];
-
-export const hombarExperience: SalesExperience = {
-  company: 'Hombar Sourcing',
-  role: copy('Founder & Business Development', 'Founder & Business Development'),
-  period: copy('December 2025 – Present', 'Desember 2025 – Saat Ini'),
-  summary: copy(
-    'Built an independent B2B sourcing service initiative focused on helping industrial and construction buyers identify suppliers, manage sourcing requests, and evaluate commercial options.',
-    'Membangun inisiatif layanan sourcing B2B secara independen yang berfokus pada membantu buyer industri dan konstruksi mengidentifikasi supplier, mengelola permintaan sourcing, dan mengevaluasi opsi komersial.'
-  ),
-  bullets: [
-    copy('Identified procurement challenges and market opportunities within industrial and construction supply chains.', 'Mengidentifikasi tantangan procurement dan peluang pasar dalam rantai pasok industri dan konstruksi.'),
-    copy('Developed a B2B service concept based on buyer sourcing needs and supplier discovery.', 'Mengembangkan konsep layanan B2B berdasarkan kebutuhan sourcing buyer dan pencarian supplier.'),
-    copy('Conducted market research and prospect outreach to understand potential customer requirements.', 'Melakukan riset pasar dan outreach prospek untuk memahami kebutuhan calon pelanggan.'),
-    copy('Developed the service value proposition and business positioning.', 'Mengembangkan value proposition layanan dan posisi bisnis.'),
-    copy('Designed service workflows covering supplier identification, RFQ management, quotation comparison, and negotiation support.', 'Merancang alur layanan yang mencakup identifikasi supplier, pengelolaan RFQ, perbandingan penawaran, dan dukungan negosiasi.'),
-    copy('Took ownership of business development, service design, and operational development.', 'Mengambil ownership atas business development, service design, dan pengembangan operasional.'),
-  ],
-  icon: 'initiative',
-};
-
-export const hombarCompetencies: LocalizedText[] = [
-  copy('B2B Business Development', 'B2B Business Development'),
-  copy('Market Research', 'Riset Pasar'),
-  copy('Opportunity Identification', 'Identifikasi Peluang'),
-  copy('Value Proposition Development', 'Pengembangan Value Proposition'),
-  copy('Prospect Research & Outreach', 'Riset & Outreach Prospek'),
-  copy('Commercial Thinking', 'Pola Pikir Komersial'),
-  copy('Stakeholder Management', 'Manajemen Stakeholder'),
-  copy('Entrepreneurial Ownership', 'Ownership Kewirausahaan'),
-];
-
-export const commercialExperiences: SalesExperience[] = [
   {
     company: 'Collins Aerospace (Safran)',
-    role: copy('Direct Material Buyer / Project Buyer', 'Direct Material Buyer / Project Buyer'),
+    role: copy('Direct Material Buyer & Project Buyer', 'Direct Material Buyer & Project Buyer'),
     period: copy('May 2024 – July 2025', 'Mei 2024 – Juli 2025'),
+    group: 'commercial',
     summary: copy(
-      'Buyer-side experience in aerospace production and project procurement that strengthens commercial awareness, supplier coordination, and cross-functional business understanding.',
-      'Pengalaman dari sisi buyer dalam produksi aerospace dan procurement proyek yang memperkuat kesadaran komersial, koordinasi supplier, dan pemahaman bisnis lintas fungsi.'
+      'Buyer-side experience in aerospace production and projects that builds commercial negotiation, cost optimization, supplier relationship management, and an understanding of how organizations evaluate suppliers, costs, and commercial proposals.',
+      'Pengalaman dari sisi buyer dalam produksi dan proyek aerospace yang membangun negosiasi komersial, optimasi biaya, pengelolaan hubungan supplier, serta pemahaman tentang bagaimana organisasi mengevaluasi supplier, biaya, dan penawaran komersial.'
     ),
-    bullets: [
-      copy('Supported projects worth approximately USD 3.64M within allocated budgets.', 'Mendukung proyek dengan nilai sekitar USD 3.64M dalam alokasi anggaran.'),
-      copy('Generated USD 25,000+ in monthly savings through 3PL-related initiatives.', 'Menghasilkan penghematan USD 25.000+ per bulan melalui inisiatif terkait 3PL.'),
-      copy('Coordinated import activities.', 'Mengoordinasikan aktivitas impor.'),
-      copy('Supported inventory management.', 'Mendukung pengelolaan inventori.'),
+    bullets: [],
+    roles: [
+      {
+        title: copy('Direct Material Buyer', 'Direct Material Buyer'),
+        bullets: [
+          copy('Saved over USD 25,000 per month by implementing a 3PL system, while coordinating short-term needs with planning and annual forecasts with suppliers to avoid production delays.', 'Menghemat lebih dari USD 25.000 per bulan dengan menerapkan sistem 3PL, serta mengoordinasikan kebutuhan jangka pendek dengan planning dan forecast tahunan bersama supplier untuk menghindari keterlambatan produksi.'),
+          copy('Achieved the inventory target of under 10 Days on Hand by working closely with suppliers and material planners on deliveries, while maintaining warehouse space and cost efficiency.', 'Mencapai target inventori di bawah 10 Days on Hand dengan bekerja sama erat dengan supplier dan material planner dalam pengiriman, sambil menjaga kapasitas gudang dan efisiensi biaya.'),
+          copy('Delivered materials 100% on time to the planner\'s actual requests by managing import clearance with 3PL, monitoring customs channel status, and expediting documentation and SPBB release.', 'Mengirimkan material 100% tepat waktu sesuai permintaan aktual planner dengan mengelola Customs Clearance impor bersama 3PL, memantau status jalur Customs, dan mempercepat dokumen serta rilis SPBB.'),
+        ],
+      },
+      {
+        title: copy('Project Buyer', 'Project Buyer'),
+        bullets: [
+          copy('Kept user needs 100% supplied, especially for indirect material, by processing purchase requests, contracts, repeat orders, and vendor justifications and assessing supplier capabilities.', 'Menjaga pemenuhan kebutuhan user 100%, terutama untuk indirect material, dengan memproses Purchase Request, kontrak, repeat order, dan Vendor Justification serta menilai kapabilitas supplier.'),
+          copy('Raised on-time delivery to 98% with 0% aging PO by implementing a supplier follow-up system that improved vendor performance tracking.', 'Meningkatkan on-time delivery menjadi 98% dengan 0% aging PO melalui penerapan sistem tindak lanjut supplier yang memperkuat pemantauan performa vendor.'),
+          copy('Reduced raw material delivery costs by over USD 30,000 by leveraging 3PL logistics and optimizing shipping schedules.', 'Menurunkan biaya pengiriman raw material lebih dari USD 30.000 dengan memanfaatkan logistik 3PL dan optimasi jadwal pengiriman.'),
+          copy('Achieved savings of over 23% per negotiation and 100% on-budget completion for projects worth USD 3,641,942 by monitoring and controlling spend against each project\'s allocated budget.', 'Mencapai penghematan lebih dari 23% per negosiasi dan 100% proyek selesai sesuai anggaran untuk proyek senilai USD 3.641.942 dengan memantau dan mengendalikan spend terhadap anggaran yang dialokasikan untuk setiap proyek.'),
+        ],
+      },
     ],
     icon: 'commercial',
   },
@@ -116,27 +116,60 @@ export const commercialExperiences: SalesExperience[] = [
     company: 'Rexline Engineering Indonesia',
     role: copy('Procurement Staff', 'Procurement Staff'),
     period: copy('August 2025 – December 2025', 'Agustus 2025 – Desember 2025'),
+    group: 'commercial',
     summary: copy(
-      'Procurement experience in an engineering environment that builds cost understanding, quotation evaluation, negotiation, and supplier relationship management.',
-      'Pengalaman procurement di lingkungan engineering yang membangun pemahaman biaya, evaluasi penawaran, negosiasi, dan pengelolaan hubungan supplier.'
+      'Procurement experience in an engineering environment that builds negotiation, commercial decision-making, cost understanding, vendor relationship development, and sourcing strategy.',
+      'Pengalaman procurement di lingkungan engineering yang membangun negosiasi, pengambilan keputusan komersial, pemahaman biaya, pengembangan hubungan vendor, dan strategi sourcing.'
     ),
     bullets: [
-      copy('Consolidated 144 consumable items into several Blanket Purchase Orders.', 'Mengonsolidasikan 144 item consumable ke dalam beberapa Blanket Purchase Order.'),
-      copy('Achieved approximately 12% average cost reduction.', 'Mencapai rata-rata penurunan biaya sekitar 12%.'),
-      copy('Maintained 98% on-time delivery and 0% aging PO.', 'Mempertahankan 98% pengiriman tepat waktu dan 0% aging PO.'),
-      copy('Achieved 23%+ savings in individual negotiations; these figures are procurement results, not sales revenue.', 'Mencapai penghematan 23%+ dalam negosiasi individual; angka ini merupakan hasil procurement, bukan revenue sales.'),
+      copy('Cut costs by an average of 12% across 144 consumable items by consolidating them into several Blanket Purchase Orders, while reducing administrative redundancy and optimizing delivery schedules.', 'Menekan biaya rata-rata 12% untuk 144 item consumable dengan mengonsolidasikannya ke dalam beberapa Blanket Purchase Order, sekaligus mengurangi redundansi administrasi dan mengoptimalkan jadwal pengiriman.'),
+      copy('Generated over IDR 500 million in cost savings within three months by developing and executing sourcing strategies.', 'Menghasilkan penghematan biaya lebih dari IDR 500 juta dalam tiga bulan melalui penyusunan dan eksekusi strategi sourcing.'),
+      copy('Mitigated lead-time delay and stockout risk by expanding vendor partnerships and developing alternative sourcing channels.', 'Mengurangi risiko keterlambatan lead time dan stockout dengan memperluas kemitraan vendor dan mengembangkan jalur sourcing alternatif.'),
+      copy('All figures above are procurement cost savings, not sales revenue.', 'Seluruh angka di atas merupakan penghematan biaya procurement, bukan revenue sales.'),
     ],
     icon: 'commercial',
   },
+  {
+    company: 'Hombar Sourcing',
+    role: copy('Startup Founder | E-Procurement Platform Lead', 'Startup Founder | E-Procurement Platform Lead'),
+    period: copy('December 2025 – November 2026', 'Desember 2025 – November 2026'),
+    group: 'initiative',
+    summary: copy(
+      'Built a digital-supported B2B sourcing service initiative focused on helping industrial and construction buyers identify suppliers, manage sourcing requests, and evaluate commercial options.',
+      'Membangun inisiatif layanan sourcing B2B berdukungan digital yang berfokus pada membantu buyer industri dan konstruksi mengidentifikasi supplier, mengelola permintaan sourcing, dan mengevaluasi opsi komersial.'
+    ),
+    bullets: [
+      copy('Identified procurement challenges and market opportunities within industrial and construction supply chains.', 'Mengidentifikasi tantangan procurement dan peluang pasar dalam rantai pasok industri dan konstruksi.'),
+      copy('Led development of a digital procurement workflow platform for multi-site and multi-branch organizations, turning procurement needs into structured digital processes.', 'Memimpin pengembangan platform workflow procurement digital untuk organisasi multi-lokasi dan multi-cabang, menerjemahkan kebutuhan procurement menjadi proses digital yang terstruktur.'),
+      copy('Standardized end-to-end procurement flows to improve efficiency, transparency, policy compliance, and operational control.', 'Menstandardisasi alur procurement end-to-end untuk meningkatkan efisiensi, transparansi, kepatuhan kebijakan, dan kontrol operasional.'),
+      copy('Translated user and customer requirements into product flows and onboarding processes for a consistent user experience.', 'Menerjemahkan kebutuhan pengguna dan pelanggan menjadi alur produk dan proses onboarding untuk pengalaman pengguna yang konsisten.'),
+      copy('Conducted market research and prospect outreach to understand potential customer requirements.', 'Melakukan riset pasar dan outreach prospek untuk memahami kebutuhan calon pelanggan.'),
+      copy('Developed the service value proposition and business positioning.', 'Mengembangkan value proposition layanan dan posisi bisnis.'),
+      copy('Designed service workflows covering supplier identification, RFQ management, quotation comparison, and negotiation support.', 'Merancang alur layanan yang mencakup identifikasi supplier, pengelolaan RFQ, perbandingan penawaran, dan dukungan negosiasi.'),
+      copy('Took ownership of business development, service design, and operational development.', 'Mengambil ownership atas business development, service design, dan pengembangan operasional.'),
+    ],
+    icon: 'initiative',
+  },
+];
+
+export const hombarCompetencies: LocalizedText[] = [
+  copy('B2B Business Development', 'B2B Business Development'),
+  copy('Market Research', 'Riset Pasar'),
+  copy('Opportunity Identification', 'Identifikasi Peluang'),
+  copy('Value Proposition Development', 'Pengembangan Value Proposition'),
+  copy('Commercial Thinking', 'Pola Pikir Komersial'),
+  copy('Stakeholder Management', 'Manajemen Stakeholder'),
+  copy('Entrepreneurial Ownership', 'Ownership Kewirausahaan'),
 ];
 
 export const salesMetrics: SalesMetric[] = [
-  { value: 'Top 3', label: copy('Monthly Sales Performance', 'Performa Sales Bulanan'), context: copy('Kunkwan Indonesia — direct sales achievement', 'Kunkwan Indonesia — pencapaian sales langsung'), icon: 'performance' },
-  { value: 'USD 3.64M', label: copy('Project Value Supported Within Allocated Budgets', 'Nilai Proyek yang Didukung dalam Alokasi Anggaran'), context: copy('Cross-functional project support figure — Collins Aerospace', 'Angka dukungan proyek lintas fungsi — Collins Aerospace'), icon: 'project' },
-  { value: 'USD 25,000+', label: copy('Monthly Logistics Savings', 'Penghematan Logistik Bulanan'), context: copy('3PL-related initiatives — procurement result, not sales revenue', 'Inisiatif terkait 3PL — hasil procurement, bukan revenue sales'), icon: 'savings' },
-  { value: '12%', label: copy('Average Cost Reduction Across 144 Consumable Items', 'Rata-rata Penurunan Biaya untuk 144 Item Consumable'), context: copy('Procurement commercial result — Rexline Engineering', 'Hasil komersial procurement — Rexline Engineering'), icon: 'cost' },
-  { value: '98%', label: copy('On-Time Delivery, with 0% Aging PO', 'Pengiriman Tepat Waktu, dengan 0% Aging PO'), context: copy('Procurement delivery result — Rexline Engineering', 'Hasil pengiriman procurement — Rexline Engineering'), icon: 'delivery' },
-  { value: '23%+', label: copy('Savings Per Negotiation', 'Penghematan Per Negosiasi'), context: copy('Procurement figure, not a sales closing metric', 'Angka procurement, bukan metrik closing sales'), icon: 'negotiation' },
+  { value: 'Top 3', label: copy('Monthly Sales Performance', 'Performa Sales Bulanan'), context: copy('Direct sales achievement — Kunkwan Indonesia', 'Pencapaian sales langsung — Kunkwan Indonesia'), icon: 'performance' },
+  { value: 'USD 25,000+', label: copy('Monthly Logistics Savings', 'Penghematan Logistik Bulanan'), context: copy('3PL implementation — Collins Aerospace; procurement result, not sales revenue', 'Implementasi 3PL — Collins Aerospace; hasil procurement, bukan revenue sales'), icon: 'savings' },
+  { value: '23%+', label: copy('Savings Per Negotiation', 'Penghematan Per Negosiasi'), context: copy('Procurement result, not sales revenue — Collins Aerospace Project Buyer', 'Hasil procurement, bukan revenue sales — Collins Aerospace Project Buyer'), icon: 'negotiation' },
+  { value: '98%', label: copy('On-Time Delivery, with 0% Aging PO', 'Pengiriman Tepat Waktu, dengan 0% Aging PO'), context: copy('Supplier follow-up system — Collins Aerospace Project Buyer', 'Sistem tindak lanjut supplier — Collins Aerospace Project Buyer'), icon: 'delivery' },
+  { value: 'USD 3,641,942', label: copy('Project Value Completed Within Allocated Budgets', 'Nilai Proyek Selesai Sesuai Anggaran'), context: copy('Spend monitoring across supported projects — Collins Aerospace Project Buyer', 'Monitoring spend proyek yang didukung — Collins Aerospace Project Buyer'), icon: 'project' },
+  { value: '12%', label: copy('Average Cost Reduction Across 144 Consumable Items', 'Rata-rata Penurunan Biaya untuk 144 Item Consumable'), context: copy('Blanket PO consolidation — Rexline Engineering Indonesia', 'Konsolidasi Blanket PO — Rexline Engineering Indonesia'), icon: 'cost' },
+  { value: 'IDR 500M+', label: copy('Cost Savings Within Three Months', 'Penghematan Biaya dalam Tiga Bulan'), context: copy('Sourcing strategy results — Rexline Engineering Indonesia; procurement cost savings, not sales revenue', 'Hasil strategi sourcing — Rexline Engineering Indonesia; penghematan procurement, bukan revenue sales'), icon: 'savings' },
 ];
 
 export const salesCapabilities: SalesCapability[] = [
@@ -146,11 +179,4 @@ export const salesCapabilities: SalesCapability[] = [
   { title: copy('Commercial Negotiation', 'Negosiasi Komersial'), description: copy('Quotation comparison and commercial evaluation grounded in real business requirements.', 'Perbandingan penawaran dan evaluasi komersial berdasarkan kebutuhan bisnis nyata.'), icon: 'commercial' },
   { title: copy('Market Research', 'Riset Pasar'), description: copy('Mapping customer segments through course offerings, communities, industry groups, and business research.', 'Memetakan segmen pelanggan melalui penawaran kursus, komunitas, grup industri, dan riset bisnis.'), icon: 'market' },
   { title: copy('Ownership & Adaptability', 'Ownership & Adaptability'), description: copy('Taking initiative across new industries, customer contexts, and business problems while continuing to learn.', 'Mengambil inisiatif di berbagai industri, konteks pelanggan, dan masalah bisnis sambil terus belajar.'), icon: 'ownership' },
-];
-
-export const buyerSellerPoints: LocalizedText[] = [
-  copy('Understand how buyers evaluate price, delivery, reliability, operational fit, and supplier risk.', 'Memahami bagaimana buyer mengevaluasi harga, pengiriman, reliabilitas, kesesuaian operasional, dan risiko supplier.'),
-  copy('Recognize the stakeholder and business requirements behind a B2B purchasing decision.', 'Memahami kebutuhan stakeholder dan bisnis di balik keputusan pembelian B2B.'),
-  copy('Use buyer knowledge to ask better questions and communicate a more relevant value proposition.', 'Menggunakan pengetahuan buyer untuk mengajukan pertanyaan yang lebih baik dan menyampaikan value proposition yang lebih relevan.'),
-  copy('Connect customer needs with a practical solution instead of presenting a generic sales message.', 'Menghubungkan kebutuhan pelanggan dengan solusi praktis, bukan menyampaikan pesan sales yang generik.'),
 ];

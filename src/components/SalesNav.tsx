@@ -6,10 +6,8 @@ import { copy, type LocalizedText } from '@/data/sales';
 const links = [
   { href: '#overview', label: copy('Overview', 'Ringkasan') },
   { href: '#profile', label: copy('Profile', 'Profil') },
-  { href: '#experience', label: copy('Sales Experience', 'Pengalaman Sales') },
+  { href: '#experience', label: copy('Professional Experience', 'Pengalaman Profesional') },
   { href: '#achievements', label: copy('Achievements', 'Pencapaian') },
-  { href: '#initiatives', label: copy('Entrepreneurial', 'Kewirausahaan') },
-  { href: '#commercial', label: copy('Commercial Exposure', 'Paparan Komersial') },
   { href: '#education', label: copy('Education & Projects', 'Pendidikan & Proyek') },
   { href: '#contact', label: copy('Contact', 'Kontak') },
 ];
@@ -42,11 +40,11 @@ export function SalesNav() {
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${solid ? 'bg-navy-950/95 shadow-lg shadow-navy-950/20 backdrop-blur' : 'bg-transparent'}`}>
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
-        <a href="/" className="shrink-0 text-sm font-bold tracking-wide text-white">Aldiko Banjar Nahor<span className="ml-2 hidden font-normal text-accent-300 sm:inline">Sales &amp; BD Portfolio</span></a>
-        <nav className="hidden items-center gap-4 xl:flex">
+        <a href="/" className="shrink-0 text-sm font-bold tracking-wide text-white">Aldiko Banjar Nahor<span className="ml-2 hidden font-normal text-accent-300 sm:inline">| Sales &amp; BD Portfolio</span></a>
+        <nav className="hidden items-center gap-5 xl:flex">
           {links.map((link) => <a key={link.href} href={link.href} className={`relative text-xs font-medium transition-colors ${active === link.href.slice(1) ? 'text-accent-300' : 'text-white/80 hover:text-accent-300'}`}>{label(link.label)}<span className={`absolute -bottom-1.5 left-0 h-0.5 rounded bg-accent-400 transition-all ${active === link.href.slice(1) ? 'w-full' : 'w-0'}`} /></a>)}
         </nav>
-        <div className="ml-auto flex items-center gap-3">
+        <div className="ml-auto flex items-center gap-3 xl:ml-0">
           <div className="flex items-center rounded border border-white/20 bg-white/5 p-0.5 text-[11px] font-bold tracking-wide">
             <button type="button" onClick={() => setLanguage('en')} aria-pressed={language === 'en'} className={`rounded px-2 py-1 ${language === 'en' ? 'bg-white text-navy-950' : 'text-white/70 hover:text-white'}`}>EN</button>
             <span className="text-white/30">|</span>
